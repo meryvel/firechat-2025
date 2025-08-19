@@ -1,0 +1,26 @@
+import { useTaskActions } from "@/hooks/use-task-actions"
+import ItemTask from "./item-task";
+
+
+const ListTasks = () => {
+
+    const {tasks} = useTaskActions();
+
+    return (
+        <div>
+            {/* <pre>
+                {JSON.stringify(tasks, null, 2)}
+            </pre> */}
+            <div className="space-y-4 mt-4">
+                {tasks.map((task) => (
+                    <ItemTask
+                        key={task.id}
+                        task={task}
+                    />
+                ))}
+            </div>
+        </div>
+    )
+}
+
+export default ListTasks

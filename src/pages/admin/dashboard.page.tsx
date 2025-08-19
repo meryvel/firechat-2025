@@ -1,0 +1,26 @@
+import { Button } from "@/components/ui/button";
+import { useAuthActions } from "@/hooks/use-auth-actions";
+import { useUser } from "reactfire";
+
+
+const DashboardPage = () => {
+
+  const { data: user } = useUser();
+  const { logout} = useAuthActions();
+
+  return (
+    <div className="">
+        <h1>DashboardPage</h1>
+        <p> Welcome, {user!.displayName || "Guest"}!</p>   {/* El ! es para decirle a TypeScript que estamos seguros que user no es null, ya que lo comprobamos en el adminlayout, reemplazamos el ? */}
+        <p>Email: {user!.email || "Not provider"}</p>
+        <Button 
+            variant={"destructive"}
+            onClick={ logout}
+        >
+            Sign Out
+        </Button>
+    </div>
+  )
+}
+
+export default DashboardPage;
